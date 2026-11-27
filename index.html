@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Red York | Sector 63A, Noida</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Arial,sans-serif}
+body{background:#fff8ef;color:#222}
+:root{--r:#b3121f;--g:#e7a400}
+nav{position:fixed;top:0;width:100%;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+nav b{color:#fff;font-size:20px}nav b span{color:var(--g)}
+nav a.bn{background:var(--r);color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:600}
+.crop{position:relative;overflow:hidden}
+.crop img{position:absolute;max-width:none}
+#hero{height:100vh;position:relative;overflow:hidden}
+#hero .crop{position:absolute;inset:0;opacity:0;transition:opacity 1.2s}
+#hero .crop.on{opacity:1}
+#hero .ov{position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.8));display:flex;flex-direction:column;justify-content:flex-end;padding:30px 20px 60px;color:#fff;z-index:5}
+#hero h1{font-size:34px}#hero p{margin:8px 0 18px;font-size:16px}
+.btn{display:inline-block;background:var(--r);color:#fff;border:0;padding:14px 24px;border-radius:30px;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer}
+section{padding:50px 16px;max-width:1100px;margin:auto}
+h2{text-align:center;color:var(--r);margin-bottom:24px;font-size:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.card .crop{height:200px}.card div.t{padding:14px}
+.card h3{color:var(--r)}.price{font-size:22px;font-weight:700;margin:6px 0}
+.fac{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.fac div{background:#fff;padding:18px;border-radius:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08);font-weight:600}
+.fac i{font-style:normal;font-size:30px;display:block}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.gal .crop{height:130px;border-radius:10px}
+form{background:#fff;padding:20px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.1);display:grid;gap:12px}
+label{font-weight:600;font-size:14px}
+input,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#sum{background:#fff3d6;padding:14px;border-radius:10px;font-weight:600;line-height:1.7}
+footer{background:#1a1a1a;color:#ddd;text-align:center;padding:30px 16px;line-height:1.8}
+footer a{color:var(--g)}
+.wa{position:fixed;bottom:18px;right:18px;z-index:60;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+
+<nav><b>THE <span>RED YORK</span></b><a class="bn" href="#book">Book Now</a></nav>
+
+<div id="hero">
+  <div class="ov">
+    <h1>Hotel Red York</h1>
+    <p>📍 Sector 63A, Noida · Comfort Stay @ ₹3,036/night से</p>
+    <a class="btn" href="#book">अभी बुक करें</a>
+  </div>
+</div>
+
+<section id="rooms"><h2>हमारे कमरे</h2><div class="grid" id="roomGrid"></div></section>
+
+<section><h2>सुविधाएँ</h2>
+<div class="fac">
+<div><i>🍳</i>Breakfast</div><div><i>📶</i>Free Wi-Fi</div><div><i>🅿️</i>Parking</div>
+<div><i>🍽️</i>Restaurant</div><div><i>🛗</i>Lift</div><div><i>❄️</i>AC Rooms</div>
+<div><i>📺</i>LED TV</div><div><i>🧊</i>Mini Fridge</div><div><i>🛋️</i>Lounge</div>
+</div></section>
+
+<section><h2>फोटो गैलरी</h2><div class="gal" id="gal"></div></section>
+
+<section id="book"><h2>ऑनलाइन बुकिंग</h2>
+<form id="bf">
+  <div><label>आपका नाम</label><input id="nm" required></div>
+  <div><label>मोबाइल नंबर</label><input id="ph" type="tel" pattern="[0-9]{10}" placeholder="10 अंक" required></div>
+  <div class="row">
+    <div><label>Check-in</label><input id="ci" type="date" required></div>
+    <div><label>Check-out</label><input id="co" type="date" required></div>
+  </div>
+  <div><label>कमरे का प्रकार</label><select id="rt"></select></div>
+  <div class="row">
+    <div><label>कमरे</label><select id="rn"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+    <div><label>मेहमान</label><select id="gn"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+  </div>
+  <div id="sum">तारीख चुनें — किराया अपने आप जुड़ जाएगा</div>
+  <button class="btn" type="submit">✅ बुकिंग कन्फर्म करें (WhatsApp)</button>
+</form></section>
+
+<footer>
+<b>Hotel Red York</b><br>SD-01, Chotpur Colony, Sector 63A, Noida, UP 201301<br>
+📞 <a href="tel:+919911278525">099112 78525</a> · ⭐ 4.2 Google Rating<br>
+<a href="https://maps.google.com/?q=Hotel+Red+York+Sector+63A+Noida" target="_blank">📍 Google Map पर देखें</a>
+<p style="margin-top:10px;font-size:13px">© 2026 Hotel Red York</p>
+</footer>
+
+<a class="wa" href="https://wa.me/919911278525" target="_blank">💬</a>
+
+<script>
+/* ===== सेटिंग्स — यहाँ बदलें ===== */
+const WA="919911278525";
+const SLIDE_TIME=3000; // स्लाइड बदलने का समय (ms) — 3000 = 3 सेकंड
+const ROOMS=[
+ {n:"Deluxe Room",p:3036,img:10,d:"Double bed, AC, TV, Wi-Fi"},
+ {n:"Premium Room",p:3500,img:1,d:"Bigger room, mini fridge, breakfast"},
+ {n:"Executive Room",p:4000,img:12,d:"Work desk, city view, all facilities"}
+];
+/* फोटो: src = फोटो लिंक, t = स्क्रीनशॉट में फोटो का ऊपरी किनारा (px), h = फोटो की ऊँचाई (px), w = स्क्रीनशॉट चौड़ाई */
+const U="https://www.genspark.ai/api/files/s/";
+const P=[
+ [U+"RiP5uOhO",550,468],[U+"g7LYMeb8",550,468],[U+"ASDcHSza",517,533],
+ [U+"0Kuk3ywL",448,469],[U+"X1knkc5Y",550,468],[U+"U8jrw4BW",550,468],
+ [U+"9OLLpJvI",448,469],[U+"rcgpIf7C",543,482],[U+"OaCDY828",573,422],
+ [U+"3sGq4s6J",448,469],[U+"nBL3O4Wx",255,1057],[U+"0r9NHhIC",273,1020],
+ [U+"tVP5ZprG",573,422],[U+"6d3Tms05",255,1057],[U+"BvVCsK8A",550,468],
+ [U+"g4zoFjhW",550,468],[U+"3PbFfAUX",550,468],[U+"d8yMePSi",550,468],
+ [U+"QhW88Qkv",550,468]
+];
+const SW=705;
+/* ===== क्रॉप सिस्टम: स्क्रीनशॉट का फालतू हिस्सा हटाकर फुल फ्रेम ===== */
+function box(i){const d=document.createElement("div");d.className="crop";const im=new Image();
+ im.src=P[i][0];im.alt="Hotel Red York";im.loading="lazy";d.appendChild(im);d.dataset.i=i;return d}
+function fit(){document.querySelectorAll(".crop").forEach(d=>{const p=P[d.dataset.i],im=d.firstChild;
+ const W=d.clientWidth,H=d.clientHeight,s=Math.max(W/SW,H/p[2]);
+ im.style.width=SW*s+"px";im.style.left=(W-SW*s)/2+"px";im.style.top=(-p[1]*s+(H-p[2]*s)/2)+"px"})}
+/* Hero बैकग्राउंड स्लाइडशो */
+const hero=document.getElementById("hero"),hs=[0,1,4,7,11,16,18,8].map(i=>{const b=box(i);hero.prepend(b);return b});
+let k=0;hs[0].classList.add("on");
+setInterval(()=>{hs[k].classList.remove("on");k=(k+1)%hs.length;hs[k].classList.add("on")},SLIDE_TIME);
+/* गैलरी */
+const g=document.getElementById("gal");P.forEach((_,i)=>g.appendChild(box(i)));
+/* रूम कार्ड + ड्रॉपडाउन */
+const rg=document.getElementById("roomGrid"),rt=document.getElementById("rt");
+ROOMS.forEach((r,i)=>{const c=document.createElement("div");c.className="card";c.appendChild(box(r.img));
+ c.insertAdjacentHTML("beforeend",`<div class="t"><h3>${r.n}</h3><p>${r.d}</p><div class="price">₹${r.p.toLocaleString("en-IN")}<small>/night</small></div><a class="btn" href="#book" onclick="rt.value=${i};calc()">Book</a></div>`);
+ rg.appendChild(c);rt.add(new Option(`${r.n} - ₹${r.p}`,i))});
+addEventListener("resize",fit);addEventListener("load",fit);setTimeout(fit,300);
+/* ===== ऑटो बुकिंग सिस्टम ===== */
+const $=id=>document.getElementById(id),today=new Date().toISOString().split("T")[0];
+$("ci").min=today;$("co").min=today;
+function nights(){const a=new Date($("ci").value),b=new Date($("co").value);return Math.round((b-a)/864e5)}
+function calc(){const n=nights(),r=ROOMS[rt.value],q=+$("rn").value;
+ if(!(n>0)){$("sum").textContent="सही Check-in / Check-out तारीख चुनें";return 0}
+ const t=n*r.p*q;$("sum").innerHTML=`${r.n} × ${q} कमरा × ${n} रात<br>कुल किराया: ₹${t.toLocaleString("en-IN")}`;return t}
+["ci","co","rt","rn"].forEach(i=>$(i).addEventListener("change",()=>{if(i=="ci")$("co").min=$("ci").value;calc()}));
+$("bf").addEventListener("submit",e=>{e.preventDefault();const t=calc();if(!t){alert("तारीख सही चुनें");return}
+ const id="RY"+Date.now().toString().slice(-6),r=ROOMS[rt.value];
+ const msg=`*नई बुकिंग - Hotel Red York*\nBooking ID: ${id}\nनाम: ${$("nm").value}\nमोबाइल: ${$("ph").value}\nCheck-in: ${$("ci").value}\nCheck-out: ${$("co").value}\nरूम: ${r.n} × ${$("rn").value}\nमेहमान: ${$("gn").value}\nरातें: ${nights()}\nकुल: ₹${t}`;
+ const all=JSON.parse(localStorage.getItem("ry")||"[]");all.push({id,msg});localStorage.setItem("ry",JSON.stringify(all));
+ alert("✅ आपकी Booking ID: "+id+"\nअब WhatsApp खुलेगा, Send दबाएँ।");
+ location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg)});
+</script>
+</body>
+</html>
